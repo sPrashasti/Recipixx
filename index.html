@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recipixx — Cuisine of the World</title>
+
+  <!-- Tailwind CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen font-[Poppins] text-[#3D2C24]">
+
+  <!-- 🌆 Ambient Blurred Background Image -->
+  <div class="fixed inset-0 opacity-15 pointer-events-none" style="z-index: -10; filter: blur(3px);">
+    <img src="Gemini_Generated_Image_qwqr5yqwqr5yqwqr.png"
+         alt="Ambient background"
+         class="w-full h-full object-cover" />
+  </div>
+
+  <!-- 🧭 Premium Floating Navigation -->
+  <header class="sticky top-4 z-40 mx-auto max-w-6xl px-4 mt-6">
+    <div class="glass-navbar flex flex-col md:flex-row gap-4 items-center justify-between rounded-2xl p-3 md:py-2 md:px-6 border border-white border-opacity-40">
+      
+      <!-- ✦ Brand Monogram & Wordmark -->
+      <div class="flex items-center gap-3.5 w-full md:w-auto">
+
+        <!-- SVG Logo Mark: fork + flame motif -->
+        <div class="nav-logo-badge shrink-0">
+          <svg width="36" height="36" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="22" fill="url(#logoGrad)"/>
+            <!-- Fork tines -->
+            <line x1="15" y1="10" x2="15" y2="17" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="18" y1="10" x2="18" y2="17" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="21" y1="10" x2="21" y2="17" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Fork neck -->
+            <path d="M15 17 Q18 21 18 23 L18 34" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <!-- Flame shape -->
+            <path d="M28 34 C28 34 23 30 24.5 25 C25.5 21.5 28.5 21 27.5 17 C27.5 17 31.5 20 30.5 25.5 C32.5 23 32 20.5 32 20.5 C34 23 34.5 27 31.5 30 C33 31 33 34 33 34 Z" fill="white" opacity="0.92"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C47B52"/>
+                <stop offset="100%" stop-color="#7A4130"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Wordmark -->
+        <div>
+        <h1 class="nav-wordmark">Recipixx</h1>
+          <p class="text-[8px] sm:text-[9px] text-[#7E6C62] font-semibold tracking-[0.18em] uppercase">Cuisine of the World</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+        
+        <!-- Language Switcher (globe icon pill) -->
+        <div class="nav-lang-wrap shrink-0">
+          <span class="nav-globe-icon">
+            <!-- Globe SVG -->
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8.5" stroke="#B26A4A" stroke-width="1.5"/>
+              <ellipse cx="10" cy="10" rx="3.5" ry="8.5" stroke="#B26A4A" stroke-width="1.3"/>
+              <line x1="1.5" y1="10" x2="18.5" y2="10" stroke="#B26A4A" stroke-width="1.3"/>
+              <line x1="3" y1="6.5" x2="17" y2="6.5" stroke="#B26A4A" stroke-width="1"/>
+              <line x1="3" y1="13.5" x2="17" y2="13.5" stroke="#B26A4A" stroke-width="1"/>
+            </svg>
+          </span>
+          <select id="langSelect" class="luxe-select nav-lang-select cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+            <option value="kn">ಕನ್ನಡ</option>
+            <option value="mr">मराठी</option>
+            <option value="bn">বাংলা</option>
+          </select>
+        </div>
+
+        <!-- Search Bar (with inline search icon) -->
+        <div class="nav-search-wrap">
+          <span class="nav-search-icon">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke="#7E6C62" stroke-width="1.8"/>
+              <line x1="13" y1="13" x2="17.5" y2="17.5" stroke="#7E6C62" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input id="searchInput" type="search"
+            placeholder="Search recipes or ingredients…"
+            class="luxe-input nav-search-input focus:outline-none text-sm text-[#3D2C24]" />
+          <button id="searchBtn" class="btn-luxe btn-luxe-primary nav-search-btn shrink-0">Search</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 🍽️ Main Application Canvas -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Hero Banner — Compact Glassmorphic -->
+    <section class="hero-canvas mb-8 animate-fadeInUp" aria-label="Hero banner">
+
+      <!-- Floating orbs -->
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+      <!-- 4-point sparkle -->
+      <span class="hero-sparkle" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2 L15.2 12.8 L26 14 L15.2 15.2 L14 26 L12.8 15.2 L2 14 L12.8 12.8 Z" fill="rgba(178,106,74,0.5)"/>
+        </svg>
+      </span>
+
+      <div class="hero-inner">
+        <!-- Left: headline block & quick-search chips -->
+        <div class="hero-text">
+          <h2 id="uiHeroTitle" class="hero-heading">Discover recipes <em>from India &amp; beyond</em></h2>
+          <div class="hero-rule" aria-hidden="true"></div>
+          <p id="uiHeroSub" class="hero-sub">Search any dish or ingredient &mdash; click <strong>Read more</strong> on a card for full ingredients &amp; steps.</p>
+          
+          <div class="hero-chips">
+            <span id="uiTryThese" class="hero-chips-label">Try these</span>
+            <div class="hero-chips-row">
+              <button onclick="document.getElementById('searchInput').value='Pizza'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F355; Pizza</button>
+              <button onclick="document.getElementById('searchInput').value='Chicken'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F357; Chicken</button>
+              <button onclick="document.getElementById('searchInput').value='Paneer'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F9C0; Paneer</button>
+              <button onclick="document.getElementById('searchInput').value='Pasta'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F35D; Pasta</button>
+              <button onclick="document.getElementById('searchInput').value='Biryani'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F35B; Biryani</button>
+              <button onclick="document.getElementById('searchInput').value='Soup'; document.getElementById('searchBtn').click();" class="hero-chip">&#x1F372; Soup</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pizza Chef SVG -->
+        <div class="hero-lottie-wrap flex-shrink-0 flex items-center justify-center">
+          <object data="chef-making-pizza.svg" type="image/svg+xml" class="w-full h-full object-contain pointer-events-none"></object>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🔍 Search Results Canvas -->
+    <section id="resultsSection" class="mb-12 hidden">
+      <h3 id="resultsTitle" class="text-2xl font-serif font-bold text-[#2D1A12] mb-6 border-b border-[#EBDCD0] pb-2">Search results</h3>
+      <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- ✨ Featured Gallery Canvas -->
+    <section class="mb-12">
+      <h3 id="featuredTitle" class="text-2xl font-serif font-bold text-[#2D1A12] mb-6 border-b border-[#EBDCD0] pb-2">Featured recipes</h3>
+
+      <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Dynamic Cards Injected via JS -->
+      </div>
+    </section>
+
+    <!-- 🗺️ Modern Glass Modal Overlay -->
+    <div id="recipeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black bg-opacity-40 backdrop-blur-md">
+      <div class="absolute inset-0 cursor-pointer" data-close="true"></div>
+      <div class="modal-container relative max-w-4xl w-full bg-[#FCFAF6] rounded-3xl overflow-hidden max-h-[92vh] flex flex-col border border-white/60 animate-fadeInUp">
+        
+        <!-- Modern Floating Close Button -->
+        <button id="closeModal" class="absolute right-6 top-6 z-50 w-9 h-9 rounded-full bg-white bg-opacity-80 hover:bg-white text-[#2D1A12] shadow-sm flex items-center justify-center font-bold transition-all border border-gray-100 hover:scale-105">✕</button>
+        
+        <div id="modalContent" class="overflow-y-auto p-6 md:p-10">
+          <!-- Dynamic Content Injected via JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
