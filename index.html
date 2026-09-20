@@ -83,8 +83,8 @@
           </select>
         </div>
 
-        <!-- Search Bar (with inline search icon) -->
-        <div class="nav-search-wrap">
+        <!-- Search Bar (with inline search icon + autocomplete) -->
+        <div class="nav-search-wrap" style="position:relative;">
           <span class="nav-search-icon">
             <svg width="15" height="15" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="8.5" cy="8.5" r="5.5" stroke="#7E6C62" stroke-width="1.8"/>
@@ -92,10 +92,23 @@
             </svg>
           </span>
           <input id="searchInput" type="search"
-            placeholder="Search recipes or ingredients…"
-            class="luxe-input nav-search-input focus:outline-none text-sm text-[#3D2C24]" />
+            placeholder="Search any recipe... paneer, biryani, pasta, chaap, momos"
+            class="luxe-input nav-search-input focus:outline-none text-sm text-[#3D2C24]"
+            autocomplete="off" />
           <button id="searchBtn" class="btn-luxe btn-luxe-primary nav-search-btn shrink-0">Search</button>
+          <!-- Autocomplete dropdown -->
+          <div id="autocompleteDropdown" class="autocomplete-dropdown hidden"></div>
         </div>
+      </div>
+
+      <!-- Diet Filter Pills Row -->
+      <div id="dietFilters" class="diet-filters-row w-full mt-2 md:mt-0">
+        <button class="diet-pill active" data-diet="all">🍽️ All</button>
+        <button class="diet-pill" data-diet="vegetarian">🥬 Vegetarian</button>
+        <button class="diet-pill" data-diet="non-veg">🍗 Non-Veg</button>
+        <button class="diet-pill" data-diet="vegan">🌱 Vegan</button>
+        <button class="diet-pill" data-diet="jain">🕉️ Jain</button>
+        <button class="diet-pill" data-diet="gluten-free">🌾 Gluten-Free</button>
       </div>
     </div>
   </header>
@@ -144,10 +157,54 @@
       </div>
     </section>
 
+    <!-- 🌍 Explore Cuisines Section -->
+    <section class="mb-10 animate-fadeInUp" id="exploreCuisines">
+      <h3 class="text-2xl font-serif font-bold text-[#2D1A12] mb-4 border-b border-[#EBDCD0] pb-2">🌍 Explore Cuisines</h3>
+      <div class="cuisine-chips-scroll">
+        <div class="cuisine-chips-row" id="cuisineChips">
+          <button class="cuisine-chip" data-cuisine="indian" data-emoji="🇮🇳">🇮🇳 Indian</button>
+          <button class="cuisine-chip" data-cuisine="indian" data-diet="vegetarian" data-emoji="🥬">🥬 Indian Veg</button>
+          <button class="cuisine-chip" data-cuisine="indian" data-diet="non-veg" data-emoji="🍗">🍗 Indian Non-Veg</button>
+          <button class="cuisine-chip" data-cuisine="chinese" data-emoji="🇨🇳">🇨🇳 Chinese</button>
+          <button class="cuisine-chip" data-cuisine="italian" data-emoji="🇮🇹">🇮🇹 Italian</button>
+          <button class="cuisine-chip" data-cuisine="thai" data-emoji="🇹🇭">🇹🇭 Thai</button>
+          <button class="cuisine-chip" data-cuisine="mexican" data-emoji="🇲🇽">🇲🇽 Mexican</button>
+          <button class="cuisine-chip" data-cuisine="japanese" data-emoji="🇯🇵">🇯🇵 Japanese</button>
+          <button class="cuisine-chip" data-cuisine="korean" data-emoji="🇰🇷">🇰🇷 Korean</button>
+          <button class="cuisine-chip" data-cuisine="mediterranean" data-emoji="🫒">🫒 Mediterranean</button>
+          <button class="cuisine-chip" data-cuisine="french" data-emoji="🇫🇷">🇫🇷 French</button>
+          <button class="cuisine-chip" data-cuisine="middle eastern" data-emoji="🧆">🧆 Middle Eastern</button>
+          <button class="cuisine-chip" data-cuisine="african" data-emoji="🌍">🌍 African</button>
+          <button class="cuisine-chip" data-cuisine="vietnamese" data-emoji="🇻🇳">🇻🇳 Vietnamese</button>
+          <button class="cuisine-chip" data-cuisine="greek" data-emoji="🇬🇷">🇬🇷 Greek</button>
+          <button class="cuisine-chip" data-cuisine="american" data-emoji="🇺🇸">🇺🇸 American</button>
+        </div>
+      </div>
+    </section>
+
     <!-- 🔍 Search Results Canvas -->
     <section id="resultsSection" class="mb-12 hidden">
-      <h3 id="resultsTitle" class="text-2xl font-serif font-bold text-[#2D1A12] mb-6 border-b border-[#EBDCD0] pb-2">Search results</h3>
+      <div class="flex items-center justify-between mb-6 border-b border-[#EBDCD0] pb-2">
+        <h3 id="resultsTitle" class="text-2xl font-serif font-bold text-[#2D1A12]">Search results</h3>
+        <span id="resultsCount" class="text-xs text-[#7E6C62] font-semibold"></span>
+      </div>
       <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <!-- Load More Button (replaces pagination) -->
+      <div id="loadMoreContainer" class="load-more-container hidden mt-10">
+        <div class="load-more-progress">
+          <span id="loadedCount">0</span> of <span id="totalCount">0</span> recipes loaded
+          <div class="load-more-bar">
+            <div id="loadMoreBarFill" class="load-more-bar-fill"></div>
+          </div>
+        </div>
+        <button id="loadMoreBtn" class="load-more-btn">🔄 Load More Recipes</button>
+      </div>
+      <!-- Legacy pagination (permanently hidden, kept for JS compatibility) -->
+      <div id="paginationControls" class="pagination-controls hidden mt-8" style="display:none !important;">
+        <button id="prevPage" class="pagination-btn" disabled>← Previous</button>
+        <span id="pageInfo" class="pagination-info">Page 1</span>
+        <button id="nextPage" class="pagination-btn">Next →</button>
+      </div>
     </section>
 
     <!-- ✨ Featured Gallery Canvas -->

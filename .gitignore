@@ -1,2 +1,25 @@
-node_modules
+# Dependencies
+node_modules/
+
+# Build output — Vercel builds this from source, so it must never be committed
+# (a committed bundle is how baked-in API keys end up public).
+dist/
+
+# Secrets — never commit these. Real values live in Vercel's dashboard.
 .env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
