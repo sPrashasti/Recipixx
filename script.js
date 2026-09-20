@@ -573,7 +573,7 @@ function searchLocalRecipes(query, diet = 'all') {
 const featured = [
   {
     id: "r1",
-    image: "r1.png",
+    image: "r1.webp",
     titles: { en: "Masala Chicken Curry", hi: "मसाला चिकन करी", ta: "மசாலா சிக்கன் करी", te: "మసాలా చికెన్ కర్రీ", kn: "ಮಸಾಲೆ ಚಿಕನ್ ಕರ್ರಿ", mr: "मसाला चिकन करी", bn: "মসাला চিকেন কারী" },
     summary: { en: "A rich, spiced chicken curry with layered flavors and aromatic masalas.", hi: "मसालेदार और सुगंधित चिकन करी।", ta: "சுவைமிகு மசாலா சிக்கன் கிரீ.", te: "సువాసన గల మసాలా చికెన్ కర్రీ.", kn: "ಸುಗ್ಗಿ ಮಸಾಲೆ ಚಿಕನ್ ಕರಿ.", mr: "सुगंधी मसाल्यांची चिकन करी.", bn: "মশলাদার সুগন্ধি চিকেন কারি।" },
     cuisine: "Indian",
@@ -599,7 +599,7 @@ const featured = [
   },
   {
     id: "r2",
-    image: "r2.png",
+    image: "r2.webp",
     titles: { en: "Paneer Butter Masala", hi: "पनीर बटर मसाला", ta: "பனீர்பட்டர் மசாலா", te: "Paneer Butter Masala", kn: "Paneer Butter Masala", mr: "पनीर बटर मसाला", bn: "পনির বাটার মাসালা" },
     summary: { en: "Creamy tomato gravy with soft paneer cubes — comfort classic.", hi: "क्रीमी टमाटर ग्रेवी में नरम पनीर।", ta: "க்ரீமி தக்காளி சாஸ் மற்றும் மெல்லிய பனீர்.", te: "క్రీమి టమాటో గ్రేవీతో నెమలి పన్నీర్.", kn: "ಕ್ರೀಮಿ ಟೊಮೆಟೊ ಗ್ರೇವಿ ಮತ್ತು ಪನೀರ್.", mr: "क्रीमी टोमॅटो ग्रेवी व नरम पनीर.", bn: "ক্রিমি টমেটো গ্রেভি ও পনির।" },
     cuisine: "Indian (North)",
@@ -621,7 +621,7 @@ const featured = [
   },
   {
     id: "r3",
-    image: "r3.png",
+    image: "r3.webp",
     titles: { en: "Classic Italian Pasta Carbonara", hi: "पास्ता कार्बोनारा", ta: "பாஸ்தா கார்பனாரா", te: "పాస్తా కార్బోనారా", kn: "ಪಾಸ್ತಾ ಕಾರ್ಬೊನಾರಾ", mr: "पास्ता कार्बोनारा", bn: "পাস্তা কার্বোনারা" },
     summary: { en: "Creamy egg-cheese sauce with pancetta (or bacon) & black pepper.", hi: "क्रीमी अंडे-चीज़ सॉस के साथ।", ta: "க்ரீமி முட்டை-சீஸ் சாஸ்.", te: "క్రీమి ఎగ్-చీజ్ సాస్.", kn: "ಕ್ರೀಮ್ಟೆ ಎಗ್-ಚೀಸ್ ಸಾಸ್.", mr: "क्रीमी अंडी-चीज सॉस.", bn: "ক্রিমি এগ-চিজ সস।" },
     cuisine: "Continental",
@@ -642,7 +642,7 @@ const featured = [
   },
   {
     id: "r4",
-    image: "r4.png",
+    image: "r4.webp",
     titles: { en: "Hyderabadi Biryani", hi: "हैदराबादी बिरयानी", ta: "ஹைதராபாதி பிரியாணி", te: "హైదరాబాది బిర్యానీ", kn: "ಹೈದರಾಬಾದ್ ಬಿರಿಯಾನಿ", mr: "हैदराबादी बिर्याणी", bn: "হায়দ্রাবাদি বিরিয়ানি" },
     summary: { en: "Aromatic layered rice & marinated meat with saffron notes.", hi: "खुशबूदार परतदार बिरयानी।", ta: "அரங்காரமான கலவை அரிசி.", te: "సువాసన గల బిర్యానీ.", kn: "ಮುವ್ವೆ ಸುವಾಸನೆ ಬಿರಿಯಾನಿ.", mr: "सुगंधी स्तरित बिर्याणी.", bn: "সুগন্ধি স্তরযুক্ত বিরিয়ানি।" },
     cuisine: "Indian (Hyderabadi)",
@@ -662,7 +662,7 @@ const featured = [
   },
   {
     id: "r5",
-    image: "r5.png",
+    image: "r5.webp",
     titles: { en: "Korean Bibimbap", hi: "कोरियन बिबिंबाप", ta: "கொரியன் பிடிம்பாப்", te: "కొరియన్ బిబింబాప్", kn: "ಕೊರಿಯನ್ ಬಿಬಿಂಬಾಪ್", mr: "कोरियन बिबिंबाप", bn: "কোরিয়ান বিবিমবাপ" },
     summary: { en: "Mixed rice bowl with seasoned veggies, egg and gochujang.", hi: "मिश्रित चावल कटोरा।", ta: "இடைநிலையர் சாதம்.", te: "మిక్స్ రైస్ బౌల్.", kn: "ಮಿಶ್ರಿತ ಅನ್ನ ಬೌಲ್.", mr: "मिश्रित भात डिश.", bn: "মিশ্রিত ভাত পাত্র।" },
     cuisine: "Asian",
@@ -681,7 +681,7 @@ const featured = [
   },
   {
     id: "r6",
-    image: "r6.png",
+    image: "r6.webp",
     titles: { en: "Sushi — Salmon Maki", hi: "सुषि सलमन माकी", ta: "சுஷி சால்மன் மாகி", te: "సుషి సాల్మన్ మాకి", kn: "ಸುಶಿ ಸ್ಯಾಲ್ಮನ್ ಮಾಕಿ", mr: "सुशी सॅल्मन माकी", bn: "সুশি স্যালমন মাকি" },
     summary: { en: "Classic salmon maki rolls with seasoned sushi rice & nori.", hi: "क्लासिक सलमन रोल्स।", ta: "சாமன் மாக்கி ரோல்ஸ்.", te: "సాల్మన్ మాకి రోల్స్.", kn: "ಸಾಮನ್ ರೋಲ್ಸ್.", mr: "सॅल्मन रोल्स.", bn: "স্যালমন রোলস।" },
     cuisine: "Continental / Asian",
@@ -700,7 +700,7 @@ const featured = [
   },
   {
     id: "r7",
-    image: "r7.png",
+    image: "r7.webp",
     titles: { en: "Methi Thepla (Gujarati)", hi: "मेथी थेपला", ta: "மெத்தி தேப்பிளா", te: "మెథి తీంపలు", kn: "ಮೆಥಿ ತೇಪ್ಲಾ", mr: "मेथी थेपला", bn: "মেথি থেপলা" },
     summary: { en: "Spiced fenugreek flatbreads — travel friendly and flavorful.", hi: "मसालेदार मेथी फ्लैटब्रेड।", ta: "मसாலான மெத்து ரொட்டி.", te: "रुचికरమైన మెంతి రొట్టె.", kn: "ಚಟ್ಕಿನ ಮೆಂತಿ ರೊಟ್ಟಿ.", mr: "मसालेदार मेथी पराठा.", bn: "গন্ধিত মেথি রুটি।" },
     cuisine: "Indian (Gujarati)",
@@ -718,7 +718,7 @@ const featured = [
   },
   {
     id: "r8",
-    image: "r8.png",
+    image: "r8.webp",
     titles: { en: "Pav Bhaji", hi: "पाव भाजी", ta: "பாவ் பாஜி", te: "పావ్ భాజీ", kn: "ಪಾವ್ ಭಾಜಿ", mr: "पाव भाजी", bn: "পাভ ভাজি" },
     summary: { en: "Mumbai's streetfood — spiced mixed vegetable mash with buttery pav.", hi: "मशहूर मंबई स्ट्रीट फूड।", ta: "மும்பை ஸ்ட்ரீட உணவு.", te: "ముంబై స్ట్రీట్ ఫుడ్.", kn: "ಮುಂಬೈ స్ట్రీట్ ఫుడ್.", mr: "मुंबई स्ट्रीट फूड.", bn: "মুম্বাই স্ট্রিট ফুড।" },
     cuisine: "Indian (Streetfood)",
@@ -735,7 +735,7 @@ const featured = [
   },
   {
     id: "r9",
-    image: "r9.png",
+    image: "r9.webp",
     titles: { en: "Rogan Josh", hi: "रोगन जोश", ta: "ரோகம் ஜோஷ்", te: "రోగన్ జోష్", kn: "ರೋಗನ್ ಜೋಶ್", mr: "रोगन जोश", bn: "রোগান জশ" },
     summary: { en: "Kashmiri lamb curry with rich spice and yogurt base.", hi: "कश्मीरी लाख करी।", ta: "காஷ்மிரி மட்டன் ரசம்.", te: "కాష్మీర్ మటన్ కర్రీ.", kn: "ಕಾಶ್ಮೀರ್ ಮೆಟನ್ ಕರಿ.", mr: "काश्मीरी मटण करी.", bn: "কাশ্মিরি মাটন কারি।" },
     cuisine: "Indian (Kashmiri)",
@@ -752,7 +752,7 @@ const featured = [
   },
   {
     id: "r10",
-    image: "r10.png",
+    image: "r10.webp",
     titles: { en: "Shakshuka", hi: "शक्शुका", ta: "ஷாக்ஷூகா", te: "శక్సూకా", kn: "ಶಾಕ್ಷುಕಾ", mr: "शक्शुका", bn: "শাকশুকা" },
     summary: { en: "Poached eggs in a spiced tomato-pepper stew — Mediterranean favorite.", hi: "टमाटर और मिर्च का सॉस में अंडे।", ta: "தக்காளி மிலகாய் சோஸில் முட்டை.", te: "తమోటా మిరప కూరలో ఉడుక్కొన్న గుడ్లు.", kn: "ಟೊಮೇಟೊ ಮಿಲಗಾ ಶೋಸ್‌ನಲ್ಲಿ ಮೊಟ್ಟೆಗಳು.", mr: "टमाटर मिरची स्ट्यूमध्ये अंडी.", bn: "টমেটো-মরিচ স্ট্যুতে ডিম।" },
     cuisine: "Mediterranean",
@@ -769,7 +769,7 @@ const featured = [
   },
   {
     id: "r11",
-    image: "r11.png",
+    image: "r11.webp",
     titles: { en: "Miso Soup with Tofu", hi: "मिसो सूप विथ टोफू", ta: "மிசோ சூப்", te: "మిసో సూప్", kn: "ಮಿಸೋ ಸೂಪ್", mr: "मिसो सूप", bn: "মিসো সূপ" },
     summary: { en: "Comforting Japanese broth with tofu, seaweed & scallions.", hi: "जापानी ब्रॉथ टोफू के साथ।", ta: "ஜாபனீஸ் ஸ்டாக்.", te: "జపనీస్ సూప్.", kn: "ಜಪಾನೀಸ್ ಸೂಪ್.", mr: "जपानी सूप.", bn: "জাপানিজ সূপ।" },
     cuisine: "Asian",
@@ -786,7 +786,7 @@ const featured = [
   },
   {
     id: "r12",
-    image: "r12.png",
+    image: "r12.webp",
     titles: { en: "Chocolate Lava Cake", hi: "चॉकलेट लावा केक", ta: "சாக்லேட் லாவா கேக்", te: "చాకొలెట్ లావా கேக்", kn: "ಚಾಕೊಲೇಟ್ ಲಾವಾ ಕೇಕ್", mr: "चॉकलेट लावा केक", bn: "চকলেট লাভা কেক" },
     summary: { en: "Molten center chocolate cake — indulgent dessert for all cuisines.", hi: "गलन केंद्र चॉकलेट केक।", ta: "மினிதிரு மைய சாக்லேட கேக்.", te: "ద్రవ కేంద్ర చాక్లెట్ కేక్.", kn: "ಮುಖ್ಯ ದ್ರವ ಚಾಕಲೆಟ್ ಕೇಕ್.", mr: "मोल्टन केंद्र चॉकलेट केक.", bn: "গলো কেন্দ্রীয় চকলেট কেক।" },
     cuisine: "Dessert",

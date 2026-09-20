@@ -1,5 +1,7 @@
 # Recipixx — Cuisine of the World
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A multi-language recipe search engine. The front end is a static Vite site
 (vanilla JS, no framework); recipe data is layered from four sources:
 
@@ -16,13 +18,35 @@ Recipe text is translated on demand through the MyMemory translation API.
 ## Architecture
 
 ```
-index.html     page shell
-style.css      all styling (Tailwind 2.2.19 arrives via CDN)
-script.js      the whole front end, bundled by Vite
-public/        images served as-is (r1–r12.png, chef-making-pizza.svg)
-api/           Vercel serverless functions — the only place credentials live
-dist/          build output (generated; never committed)
+index.html                page shell
+style.css                 all styling (Tailwind 2.2.19 arrives via CDN)
+script.js                 the whole front end, bundled by Vite
+chef-making-pizza.svg     hero animation
+Gemini_..._.webp          ambient background
+public/                   r1–r12.webp, copied to the site root verbatim
+api/                      Vercel serverless functions — the only place
+                          credentials live
+dist/                     build output (generated; never committed)
 ```
+
+### Where an image has to live
+
+This catches people out, so it is worth stating plainly:
+
+- **Referenced from `index.html`** (the background, the chef SVG) → keep it in
+  the **project root**. Vite rewrites the reference and emits a
+  content-hashed copy into `dist/assets/`, which is what gets cached forever.
+- **Referenced by a string in `script.js`** (the `r1.webp`–`r12.webp` featured
+  photos) → it must live in **`public/`**. Vite cannot see a runtime string, so
+  it copies `public/` across untouched and the files stay at `/r1.webp` etc.
+
+Putting a file in the wrong one of those two places is a silent 404 in
+production. Do not keep a copy in both — that is 2x the bytes in git, and only
+one of them is ever served.
+
+All photos are **WebP at 1024x1024**. They were 1024x1024 PNGs, which is a poor
+container for photographs: re-encoding cut them from 18 MB to 1.3 MB with no
+change in resolution. If you add a new photo, export it as WebP (quality ~85).
 
 ### Why the `api/` folder exists
 
