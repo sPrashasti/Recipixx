@@ -2,17 +2,15 @@
    Recipixx — Multi-API Recipe Search Engine
    Layer 1: Local/Featured (36 curated Indian recipes)
    Layer 2: Spoonacular API (380k+ recipes)
-   Layer 3: Edamam API (2.6M+ recipes from global food blogs)
-   Layer 4: TheMealDB (community-driven fallback)
+   Layer 3: TheMealDB (community-driven fallback)
    ========================================================================== */
 
 // ==================== API CONFIGURATION ====================
-// Spoonacular and Edamam are reached through our own serverless proxies in
-// /api so their credentials never reach the browser bundle. TheMealDB needs
-// no credentials, so it is still called directly.
+// Spoonacular is reached through our own serverless proxies in /api so its
+// credentials never reach the browser bundle. TheMealDB needs no credentials,
+// so it is still called directly.
 const SPOONACULAR_SEARCH_ENDPOINT = '/api/spoonacular-search';
 const SPOONACULAR_DETAILS_ENDPOINT = '/api/spoonacular-details';
-const EDAMAM_SEARCH_ENDPOINT = '/api/edamam-search';
 const MEALDB_BASE = 'https://www.themealdb.com/api/json/v1/1';
 
 // ==================== JAIN FOOD FILTER ====================
@@ -134,8 +132,8 @@ function getAlternateQueries(query) {
 }
 
 // ==================== HTML ESCAPING ====================
-// Recipe text reaches us from Spoonacular, Edamam, TheMealDB and the
-// MyMemory translation service, and search terms come from the user. None of
+// Recipe text reaches us from Spoonacular, TheMealDB and the MyMemory
+// translation service, and search terms come from the user. None of
 // it is trustworthy, so every value interpolated into innerHTML goes through
 // escapeHtml (safe for both text nodes and quoted attribute values).
 function escapeHtml(value) {
@@ -979,101 +977,7 @@ async function getSpoonacularRecipeDetails(id) {
   }
 }
 
-// ==================== EDAMAM API ====================
-
-
-// Search Edamam Recipe API v2
-async function searchEdamam(query, options = {}) {
-  const { diet = '', cuisine = '', from = 0 } = options;
-  
-  if (!query && !cuisine) return null;
-  
-  const cacheKey = `edamam_${query}_${cuisine}_${diet}_${from}`;
-  const cached = getCached(cacheKey);
-  if (cached) return cached;
-
-  try {
-    // Diet/cuisine are mapped to Edamam's own vocabulary server-side.
-    const params = new URLSearchParams({
-      q: query || '',
-      from: String(from),
-    });
-    if (diet) params.set('diet', diet);
-    if (cuisine) params.set('cuisine', cuisine);
-
-    const response = await fetch(`${EDAMAM_SEARCH_ENDPOINT}?${params.toString()}`);
-    
-    if (!response.ok) {
-      console.warn('Edamam API error:', response.status);
-      return null;
-    }
-    
-    const data = await response.json();
-    setCache(cacheKey, data);
-    return data;
-  } catch (err) {
-    console.error('Edamam fetch error:', err);
-    return null;
-  }
-}
-
-// Normalize Edamam recipe to common format
-function normalizeEdamam(hit) {
-  const r = hit.recipe || hit;
-  
-  const ingredients = (r.ingredientLines || []).map(line => line.trim());
-  
-  // Edamam doesn't provide step-by-step instructions (only ingredient lists)
-  // We link to the source for full instructions
-  const instructions = r.url 
-    ? [`Full cooking instructions available at the original source.`]
-    : ['Instructions not available.'];
-
-  // Determine diet type from Edamam health labels
-  const healthLabels = (r.healthLabels || []).map(l => l.toLowerCase());
-  const dietLabels = (r.dietLabels || []).map(l => l.toLowerCase());
-  let dietType = 'non-veg'; // default
-  
-  if (healthLabels.includes('vegan')) dietType = 'vegan';
-  else if (healthLabels.includes('vegetarian')) {
-    // Check Jain compatibility
-    const allIngs = ingredients.join(' ').toLowerCase();
-    const isJain = !JAIN_EXCLUDED_INGREDIENTS.some(excl => allIngs.includes(excl));
-    dietType = isJain ? 'jain' : 'vegetarian';
-  } else {
-    // Check ingredients for non-veg
-    dietType = getDietTypeFromIngredients(ingredients);
-  }
-
-  // Extract a unique ID from the Edamam URI
-  const uriParts = (r.uri || '').split('#recipe_');
-  const edamamId = uriParts.length > 1 ? uriParts[1] : Math.random().toString(36).slice(2);
-
-  return {
-    id: `edamam_${edamamId}`,
-    title: r.label || 'Unknown Recipe',
-    image: r.image || r.images?.REGULAR?.url || '',
-    cuisine: (r.cuisineType || []).map(c => c.charAt(0).toUpperCase() + c.slice(1)).join(', ') || 'International',
-    category: (r.dishType || []).join(', ') || (r.mealType || []).join(', ') || '',
-    ingredients,
-    instructions,
-    dietType,
-    source: 'edamam',
-    sourceUrl: r.url || '',
-    sourceName: r.source || '',
-    readyInMinutes: r.totalTime > 0 ? Math.round(r.totalTime) : null,
-    servings: r.yield ? Math.round(r.yield) : null,
-    vegetarian: dietType !== 'non-veg',
-    vegan: dietType === 'vegan',
-    calories: r.calories ? Math.round(r.calories / (r.yield || 1)) : null,
-    tags: [
-      ...(r.cuisineType || []),
-      ...(r.dishType || []),
-      ...(r.mealType || []),
-      ...(r.dietLabels || []),
-    ]
-  };
-}
+// ==================== THEMEALDB API ====================
 
 // Search TheMealDB (fallback)
 async function searchMealDB(query) {
@@ -1294,15 +1198,12 @@ async function performSearch(query, options = {}) {
     ...baseDietOpts, cuisine, offset: offset + RESULTS_PER_PAGE, number: RESULTS_PER_PAGE
   });
 
-  // Layer 3: Edamam API (2.6M+ recipes from global food blogs)
-  const edamamPromise = searchEdamam(query, { diet, cuisine });
-
-  // Layer 4: MealDB (runs in parallel, used to supplement)
+  // Layer 3: MealDB (runs in parallel, used to supplement)
   const mealDBPromise = query ? searchMealDB(query) : Promise.resolve(null);
 
-  // Wait for ALL API calls simultaneously — 4 layers at once
-  const [spoonResult1, spoonResult2, edamamResult, mealDBResult] = await Promise.allSettled([
-    spoonPromise1, spoonPromise2, edamamPromise, mealDBPromise
+  // Wait for ALL API calls simultaneously — 3 layers at once
+  const [spoonResult1, spoonResult2, mealDBResult] = await Promise.allSettled([
+    spoonPromise1, spoonPromise2, mealDBPromise
   ]);
 
   // ===== Collect Spoonacular results =====
@@ -1325,18 +1226,6 @@ async function performSearch(query, options = {}) {
     spoonResults = spoonResults.filter(r => r.dietType === 'non-veg');
   }
 
-  // ===== Collect Edamam results =====
-  let edamamResults = [];
-  let edamamTotal = 0;
-  const edamamRaw = edamamResult.status === 'fulfilled' ? edamamResult.value : null;
-  if (edamamRaw && edamamRaw.hits && edamamRaw.hits.length > 0) {
-    edamamResults = edamamRaw.hits.map(hit => normalizeEdamam(hit));
-    edamamTotal = edamamRaw.count || edamamResults.length;
-    // Apply diet filters client-side for jain/non-veg
-    if (diet === 'jain') edamamResults = edamamResults.filter(r => isJainCompatible(r.ingredients));
-    else if (diet === 'non-veg') edamamResults = edamamResults.filter(r => r.dietType === 'non-veg');
-  }
-
   // ===== Collect MealDB results =====
   let mealResults = [];
   const mealDBRaw = mealDBResult.status === 'fulfilled' ? mealDBResult.value : null;
@@ -1349,15 +1238,14 @@ async function performSearch(query, options = {}) {
     else if (diet === 'non-veg') mealResults = mealResults.filter(r => r.dietType === 'non-veg');
   }
 
-  // ===== Merge all 4 layers (dedup across sources) =====
-  // Priority: Local/Featured → Spoonacular → Edamam → MealDB
-  let apiMerged = dedupeAndMerge(spoonResults, edamamResults);  // Spoon + Edamam
-  apiMerged = dedupeAndMerge(apiMerged, mealResults);           // + MealDB
+  // ===== Merge all 3 layers (dedup across sources) =====
+  // Priority: Local/Featured → Spoonacular → MealDB
+  let apiMerged = dedupeAndMerge(spoonResults, mealResults);    // Spoon + MealDB
   let merged = page === 1 ? dedupeAndMerge(localResults, apiMerged) : apiMerged;
 
   // If we have results from any source, show them
   if (merged.length > 0) {
-    const bestTotal = Math.max(spoonTotal, edamamTotal, merged.length);
+    const bestTotal = Math.max(spoonTotal, merged.length);
     totalResults = bestTotal + (page === 1 ? localResults.length : 0);
     allLoadedResults = append ? [...allLoadedResults, ...merged] : merged;
     lastSearchResults = allLoadedResults;

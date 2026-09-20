@@ -2,7 +2,7 @@
    Shared helpers for Recipixx serverless API proxies.
    Files prefixed with "_" are not exposed as routes by Vercel.
 
-   These proxies exist so that the Spoonacular / Edamam credentials stay on
+   These proxies exist so that the Spoonacular credentials stay on
    the server. The browser never sees them.
    ========================================================================== */
 
